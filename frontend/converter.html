@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Converter - BGCut</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .converter-container {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .tool-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .tool-header p {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .drop-area {
+            border: 3px dashed var(--line);
+            border-radius: 20px;
+            padding: 60px 40px;
+            background: #f8f9ff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .drop-area:hover,
+        .drop-area.dragover {
+            border-color: var(--purple);
+            background: #fff;
+        }
+
+        .file-info {
+            margin-top: 20px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        .convert-btn {
+            margin-top: 30px;
+        }
+
+        .result-section {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .error-msg {
+            color: red;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Nav -->
+    <header class="nav">
+        <div class="nav__inner">
+            <div class="logo">BG<span>Cut</span></div>
+            <nav class="nav__links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-trigger">All Tools</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <!-- Background Tools -->
+                            <div class="dropdown-column">
+                                <h4>BACKGROUND TOOLS</h4>
+                                <a href="index.html">🖼️ Background Remover</a>
+                                <a href="index.html">🎨 Background Changer</a>
+                                <a href="#">⚫ Transparent BG</a>
+                            </div>
+
+                            <!-- Image Editing -->
+                            <div class="dropdown-column">
+                                <h4>IMAGE EDITING</h4>
+                                <a href="#">🗜️ Compress Image</a>
+                                <a href="#">📐 Image Upscaler</a>
+                            </div>
+
+                            <!-- Convert Images -->
+                            <div class="dropdown-column">
+                                <h4>CONVERT IMAGES</h4>
+                                <a href="converter.html?type=jpg-to-png">🔄 JPG to PNG</a>
+                                <a href="converter.html?type=png-to-jpg">🔄 PNG to JPG</a>
+                                <a href="converter.html?type=webp-to-png">🔄 WEBP to PNG</a>
+                                <a href="converter.html?type=heic-to-jpg">🔄 HEIC to JPG</a>
+                                <a href="converter.html?type=svg-to-png">🔄 SVG to PNG</a>
+                            </div>
+
+                            <!-- AI Tools -->
+                            <div class="dropdown-column">
+                                <h4>AI TOOLS</h4>
+                                <a href="#">✨ AI Enhancer</a>
+                                <a href="#">🎭 Remove Objects</a>
+                                <a href="#">👤 Photo Retouch</a>
+                                <a href="#">🌟 Smart Resize</a>
+                                <a href="#">🖌️ AI Art Generator</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="converter-container">
+            <div class="tool-header">
+                <h1 id="toolTitle">Image Converter</h1>
+                <p id="toolDesc">Convert your images instantly.</p>
+            </div>
+
+            <div class="drop-area" id="dropArea">
+                <div class="icon">📂</div>
+                <h3>Click to Upload or Drag & Drop</h3>
+                <p id="formatHint">Supported formats: JPG, PNG, WEBP, HEIC, SVG</p>
+                <input type="file" id="fileInput" hidden />
+            </div>
+
+            <div class="file-info" id="fileInfo"></div>
+            <div class="error-msg" id="errorMsg"></div>
+
+            <button id="convertBtn" class="btn btn--primary btn--large convert-btn" disabled>
+                Convert Image
+            </button>
+
+            <div class="result-section" id="resultSection">
+                <h3>🎉 Conversion Successful!</h3>
+                <a id="downloadLink" class="btn btn--success" download>Download Image</a>
+                <button id="mobileBtn" class="btn btn--primary">Get on Mobile 📱</button>
+            </div>
+
+            <!-- QR Code Modal -->
+            <div id="qrModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h3>Scan to Download</h3>
+                    <p>Scan this QR code with your mobile camera to download the image.</p>
+                    <div id="qrContainer">
+                        <img id="qrImage" src="" alt="QR Code" />
+                    </div>
+                    <p class="modal-note">Note: accessible only on the same Wi-Fi network.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type');
+        const toolTitle = document.getElementById('toolTitle');
+        const toolDesc = document.getElementById('toolDesc');
+        const fileInput = document.getElementById('fileInput');
+        const dropArea = document.getElementById('dropArea');
+        const convertBtn = document.getElementById('convertBtn');
+        const fileInfo = document.getElementById('fileInfo');
+        const resultSection = document.getElementById('resultSection');
+        const downloadLink = document.getElementById('downloadLink');
+        const errorMsg = document.getElementById('errorMsg');
+
+        const mobileBtn = document.getElementById('mobileBtn');
+        const qrModal = document.getElementById('qrModal');
+        const closeModal = document.querySelector('.close-modal');
+        const qrImage = document.getElementById('qrImage');
+
+        let selectedFile = null;
+        let targetFormat = '';
+        let outputUrl = null;
+
+        // Configuration based on type
+        const tools = {
+            'jpg-to-png': { title: 'JPG to PNG', desc: 'Convert JPG images to PNG format.', accept: '.jpg,.jpeg', target: 'png' },
+            'png-to-jpg': { title: 'PNG to JPG', desc: 'Convert PNG images to JPG format.', accept: '.png', target: 'jpg' },
+            'webp-to-png': { title: 'WEBP to PNG', desc: 'Convert WEBP files to PNG.', accept: '.webp', target: 'png' },
+            'heic-to-jpg': { title: 'HEIC to JPG', desc: 'Convert HEIC photos to JPG.', accept: '.heic', target: 'jpg' },
+            'svg-to-png': { title: 'SVG to PNG', desc: 'Convert SVG vectors to PNG images.', accept: '.svg', target: 'png' }
+        };
+
+        if (tools[type]) {
+            const config = tools[type];
+            toolTitle.textContent = config.title;
+            toolDesc.textContent = config.desc;
+            fileInput.accept = config.accept;
+            targetFormat = config.target;
+        } else {
+            toolTitle.textContent = "Image Converter";
+            toolDesc.textContent = "Select a tool from the menu.";
+            convertBtn.disabled = true;
+        }
+
+        // Drag & Drop
+        dropArea.addEventListener('click', () => fileInput.click());
+        dropArea.addEventListener('dragover', (e) => { e.preventDefault(); dropArea.classList.add('dragover'); });
+        dropArea.addEventListener('dragleave', () => dropArea.classList.remove('dragover'));
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropArea.classList.remove('dragover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        function handleFile(file) {
+            if (!file) return;
+            selectedFile = file;
+            fileInfo.textContent = `Selected: ${file.name}`;
+            convertBtn.disabled = false;
+            resultSection.style.display = 'none';
+            errorMsg.style.display = 'none';
+            if (outputUrl) URL.revokeObjectURL(outputUrl);
+            outputUrl = null;
+        }
+
+        convertBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            formData.append('target_format', targetFormat);
+
+            convertBtn.textContent = 'Converting...';
+            convertBtn.disabled = true;
+
+            try {
+                const API_BASE = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || !window.location.hostname)
+                    ? "http://localhost:8000"
+                    : `http://${window.location.hostname}:8000`;
+                const response = await fetch(`${API_BASE}/convert`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.error || 'Conversion failed');
+                }
+
+                const blob = await response.blob();
+                outputUrl = URL.createObjectURL(blob);
+
+                downloadLink.href = outputUrl;
+                downloadLink.download = `converted-image.${targetFormat}`;
+                resultSection.style.display = 'block';
+
+            } catch (error) {
+                errorMsg.textContent = error.message;
+                errorMsg.style.display = 'block';
+            } finally {
+                convertBtn.textContent = 'Convert Image';
+                convertBtn.disabled = false;
+            }
+        });
+
+        // Mobile Share Logic
+        mobileBtn.addEventListener("click", async () => {
+            if (!outputUrl) return;
+
+            try {
+                mobileBtn.disabled = true;
+                mobileBtn.textContent = "Generating...";
+
+                const blob = await fetch(outputUrl).then(r => r.blob());
+
+                const fd = new FormData();
+                // Send filename with correct extension so backend saves it correctly
+                fd.append("file", blob, `converted.${targetFormat}`);
+
+                const API_BASE = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || !window.location.hostname)
+                    ? "http://localhost:8000"
+                    : `http://${window.location.hostname}:8000`;
+                    
+                const res = await fetch(`${API_BASE}/share-mobile`, {
+                    method: "POST",
+                    body: fd
+                });
+
+                if (!res.ok) throw new Error("Failed to generate QR");
+
+                const data = await res.json();
+
+                qrImage.src = data.qr_code;
+                qrModal.style.display = "flex";
+
+            } catch (err) {
+                alert("Error generating QR code: " + err.message);
+            } finally {
+                mobileBtn.disabled = false;
+                mobileBtn.textContent = "Get on Mobile 📱";
+            }
+        });
+
+        closeModal.addEventListener("click", () => {
+            qrModal.style.display = "none";
+        });
+
+        window.addEventListener("click", (e) => {
+            if (e.target == qrModal) {
+                qrModal.style.display = "none";
+            }
+        });
+    </script>
+</body>
+
+</html>

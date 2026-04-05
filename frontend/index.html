@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Instantly remove image backgrounds using AI. Free, fast, and no watermark. Upload PNG, JPG, or JPEG and download transparent PNG." />
+  <title>Free Background Remover - Remove BG from Images Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Top Nav -->
+  <header class="nav">
+    <div class="nav__inner">
+      <div class="logo">BG<span>Cut</span></div>
+      <nav class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+
+        <!-- All Tools Dropdown -->
+        <div class="dropdown">
+          <a href="#" class="dropdown-trigger">All Tools</a>
+          <div class="dropdown-menu">
+            <div class="dropdown-grid">
+              <!-- Background Tools -->
+              <div class="dropdown-column">
+                <h4>BACKGROUND TOOLS</h4>
+                <a href="index.html">🖼️ Background Remover</a>
+                <a href="#">🎨 Background Changer</a>
+                <a href="#">⚫ Transparent BG</a>
+              </div>
+
+              <!-- Image Editing -->
+              <div class="dropdown-column">
+                <h4>IMAGE EDITING</h4>
+                <a href="#">🗜️ Compress Image</a>
+                <a href="#">📐 Image Upscaler</a>
+              </div>
+
+              <!-- Convert Images -->
+              <div class="dropdown-column">
+                <h4>CONVERT IMAGES</h4>
+                <a href="converter.html?type=jpg-to-png">🔄 JPG to PNG</a>
+                <a href="converter.html?type=png-to-jpg">🔄 PNG to JPG</a>
+                <a href="converter.html?type=webp-to-png">🔄 WEBP to PNG</a>
+                <a href="converter.html?type=heic-to-jpg">🔄 HEIC to JPG</a>
+                <a href="converter.html?type=svg-to-png">🔄 SVG to PNG</a>
+              </div>
+
+              <!-- AI Tools -->
+              <div class="dropdown-column">
+                <h4>AI TOOLS</h4>
+                <a href="#">✨ AI Enhancer</a>
+                <a href="#">🎭 Remove Objects</a>
+                <a href="#">👤 Photo Retouch</a>
+                <a href="#">🌟 Smart Resize</a>
+                <a href="#">🖌️ AI Art Generator</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn--ghost" href="#">Welcome</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero__left">
+        <h1>Free Image <br />Background Remover</h1>
+        <p class="sub">
+          Remove image backgrounds in seconds using AI.
+          Upload a PNG, JPG, or JPEG and download a transparent result.
+        </p>
+
+        <div class="badges">
+          <div class="badge">✨ High Quality</div>
+          <div class="badge">🧼 No watermark</div>
+          <div class="badge">⬇️ Free download</div>
+        </div>
+
+        <div class="trust">
+          <div class="trust__stat">
+            <div class="trust__num">10M+</div>
+            <div class="trust__txt">images processed</div>
+          </div>
+          <div class="trust__stat">
+            <div class="trust__num">3s</div>
+            <div class="trust__txt">avg processing</div>
+          </div>
+          <div class="trust__stat">
+            <div class="trust__num">HD</div>
+            <div class="trust__txt">PNG output</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Card -->
+      <div class="hero__right">
+        <div class="card">
+          <div id="dropZone" class="dropzone">
+            <div class="dropzone__icon">⬆️</div>
+            <div class="dropzone__title">Upload image or drop photo here</div>
+            <div class="dropzone__hint">PNG, JPG, JPEG • Max 10MB</div>
+
+            <label class="btn btn--primary">
+              Upload image
+              <input id="fileInput" type="file" accept="image/png,image/jpeg" hidden />
+            </label>
+
+
+          </div>
+
+          <!-- Background Color Picker -->
+          <div class="bg-color-section">
+            <div class="bg-color-header">
+              <span class="bg-color-label">Background Color (Optional)</span>
+            </div>
+            <div class="bg-color-options">
+              <!-- Transparent Button -->
+              <button id="btnTransparent" class="bg-btn active" title="Transparent Background">
+                <span class="checker-icon"></span>
+                <span>Transparent</span>
+              </button>
+
+              <!-- Color Picker Button Wrapper -->
+              <div class="color-picker-wrapper">
+                <input type="color" id="colorPicker" value="#ffffff">
+                <button id="btnColor" class="bg-btn" title="Pick a Color">
+                  <span class="color-preview"></span>
+                  <span>Pick Color</span>
+                </button>
+              </div>
+            </div>
+            <div class="color-presets">
+              <button class="preset-color" data-color="#ffffff" title="White">⚪</button>
+              <button class="preset-color" data-color="#000000" title="Black">⚫</button>
+              <button class="preset-color" data-color="#ff0000" title="Red">🔴</button>
+              <button class="preset-color" data-color="#00ff00" title="Green">🟢</button>
+              <button class="preset-color" data-color="#0000ff" title="Blue">🔵</button>
+              <button class="preset-color" data-color="#ffff00" title="Yellow">🟡</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="removeBtn" class="btn btn--dark" disabled>Remove background</button>
+            <a id="downloadBtn" class="btn btn--success" style="display:none;" download>Download PNG</a>
+            <button id="mobileBtn" class="btn btn--primary" style="display:none;">Get on Mobile 📱</button>
+          </div>
+
+          <!-- QR Code Modal -->
+          <div id="qrModal" class="modal">
+            <div class="modal-content">
+              <span class="close-modal">&times;</span>
+              <h3>Scan to Download</h3>
+              <p>Scan this QR code with your mobile camera to download the image.</p>
+              <div id="qrContainer">
+                <img id="qrImage" src="" alt="QR Code" />
+              </div>
+              <p class="modal-note">Note: accessible only on the same Wi-Fi network.</p>
+            </div>
+          </div>
+
+          <div id="status" class="status"></div>
+
+          <div class="preview">
+            <div class="preview__box">
+              <div class="preview__label">Original</div>
+              <img src="1.jpg" id="originalImg" alt="Original preview" />
+            </div>
+            <div class="preview__box checker">
+              <div class="preview__label">Result</div>
+              <img src="2.jpg" id="outputImg" alt="Output preview" />
+            </div>
+          </div>
+
+          <div class="sliderRow" id="sliderRow" style="display:none;">
+            <span class="sliderLabel">Before</span>
+            <input id="slider" type="range" min="0" max="100" value="50" />
+            <span class="sliderLabel">After</span>
+          </div>
+
+          <div class="compare" id="compare" style="display:none;">
+            <img id="compareBefore" alt="Before compare" />
+            <img id="compareAfter" class="after" alt="After compare" />
+            <div id="handle" class="handle"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="below">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <div class="step__title">Upload</div>
+          <div class="step__txt">Choose PNG/JPG/JPEG or drag & drop.</div>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <div class="step__title">Remove</div>
+          <div class="step__txt">AI removes the background automatically.</div>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <div class="step__title">Download</div>
+          <div class="step__txt">Get transparent PNG output instantly.</div>
+        </div>
+      </div>
+    </section>
+    <hr>
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="faq-left">
+        <h2>Frequently Asked<br>Questions</h2>
+      </div>
+      <div class="faq-right">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What is the best background remover?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>BGCut uses advanced AI technology to automatically detect and remove backgrounds from images in seconds.
+              It's completely free, requires no sign-up, and produces high-quality transparent PNG files without
+              watermarks.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I get a transparent background on my image?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>Simply upload your image (PNG, JPG, or JPEG), click "Remove background", and download the result as a
+              transparent PNG file. The AI automatically detects the subject and removes the background.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I remove background from an image on my phone?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>Our background remover works perfectly on mobile browsers! Just visit this website on your phone, upload
+              your image, and download the result. The interface is fully responsive and optimized for mobile devices.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I change the background of an image?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>After you remove the background, you can edit the image in any photo editor to add a new background. You
+              can choose from over 2 million different backdrops, add any color, shadows, or filters to really make it
+              realistic. You can also <span class="link-text">blur the background</span> of your image if you wish not
+              to remove it.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I change the background of a photo for free?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! BGCut is completely free to use. There are no hidden fees, no watermarks, and no sign-up required.
+              Upload unlimited images and download all results for free.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr>
+    <!-- Social Proof Section -->
+    <section class="social-proof">
+      <h2>BGCut is loved by over 2 million people</h2>
+
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <h3>My favorite app</h3>
+          <p>Great app, easy to use. Helps our small business save time and money to create different marketing
+            materials professionally.</p>
+          <div class="author">Yash G.</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <h3>Best background remover</h3>
+          <p>I need a good background remover for my work and I've been through them all. It feels like. This one is by
+            far the easiest to use of the ones I've tried and works fast, amazingly.</p>
+          <div class="author">Mihir S.</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <h3>Love it</h3>
+          <p>It's simple, easy and gives the perfect results for my bags and accessories. It looks like it was done by a
+            professional!</p>
+          <div class="author">Siddhesh P.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <span id="yr"></span> BGCut • All rights reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

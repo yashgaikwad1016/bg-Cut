@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+Pillow
+rembg
+qrcode[pil]
+python-multipart
+

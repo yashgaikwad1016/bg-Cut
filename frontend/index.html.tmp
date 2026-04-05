@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Instantly remove image backgrounds using AI. Free, fast, and no watermark. Upload PNG, JPG, or JPEG and download transparent PNG." />
+  <title>Free Background Remover - Remove BG from Images Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Top Nav -->
+  <header class="nav">
+    <div class="nav__inner">
+      <div class="logo">BG<span>Cut</span></div>
+      <nav class="nav__links">
+        <a href="#">Tools</a>
+        <a href="#">API</a>
+        <a href="#">Pricing</a>
+        <a class="btn btn--ghost" href="#">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero__left">
+        <h1>Free Image <br />Background Remover</h1>
+        <p class="sub">
+          Remove image backgrounds in seconds using AI.
+          Upload a PNG, JPG, or JPEG and download a transparent result.
+        </p>
+
+        <div class="badges">
+          <div class="badge">⚡ Fast</div>
+          <div class="badge">🧼 No watermark</div>
+          <div class="badge">⬇️ Free download</div>
+        </div>
+
+        <div class="trust">
+          <div class="trust__stat">
+            <div class="trust__num">10M+</div>
+            <div class="trust__txt">images processed</div>
+          </div>
+          <div class="trust__stat">
+            <div class="trust__num">3s</div>
+            <div class="trust__txt">avg processing</div>
+          </div>
+          <div class="trust__stat">
+            <div class="trust__num">HD</div>
+            <div class="trust__txt">PNG output</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Card -->
+      <div class="hero__right">
+        <div class="card">
+          <div id="dropZone" class="dropzone">
+            <div class="dropzone__icon">⬆️</div>
+            <div class="dropzone__title">Upload image or drop photo here</div>
+            <div class="dropzone__hint">PNG, JPG, JPEG • Max 10MB</div>
+
+            <label class="btn btn--primary">
+              Upload image
+              <input id="fileInput" type="file" accept="image/png,image/jpeg" hidden />
+            </label>
+
+            
+          </div>
+

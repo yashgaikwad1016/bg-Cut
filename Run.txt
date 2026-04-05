@@ -1,0 +1,55 @@
+Running the Background Remover Project
+This project consists of a FastAPI backend and a static HTML/CSS frontend.
+
+1. Backend Setup
+Prerequisites
+Python 3.8 or higher installed on your system.
+Install Dependencies
+Open your terminal in the root folder and run:
+
+bash
+pip install -r requirements.txt
+NOTE
+
+rembg will download machine learning models (approx. 150MB - 300MB) the first time you use the background removal feature.
+
+Start the Backend
+Navigate to the backend/ directory and run:
+
+bash
+cd backend
+uvicorn app:app --reload --host 0.0.0.0 --port 8000
+or
+ ..\.venv\Scripts\python -m uvicorn app:app --reload --host 0.0.0.0 --port 8000
+
+cd "d:\Projects\python projects\bg_remover\backend"
+
+The backend will be available at http://localhost:8000.
+Using --host 0.0.0.0 allows your mobile device to access the backend on your local network (required for the QR code feature).
+
+2. Frontend Setup
+The frontend is a static website. You can run it in two ways:
+
+Method A: Open File (Simplest)
+Just double-click 
+frontend/index.html
+ to open it in your browser.
+
+Method B: Start a Local Server (Recommended)
+This ensures all paths and browser features work correctly. From the root of the project:
+
+bash
+# Using Python's built-in server
+python -m http.server 3000
+
+python -c "import uvicorn; print(uvicorn.__version__)"
+cd "D:\Projects\python projects\bg_remover\frontend"
+
+Then open http://localhost:3000/frontend/ in your browser.
+
+3. How to Use
+Ensure the Backend is running.
+Open the Frontend in your web browser.
+Upload an image (PNG or JPG).
+Wait for the background removal to complete.
+Click Download or use the Get on Mobile b
