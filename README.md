@@ -81,3 +81,6 @@ python -m http.server 3000
 ### Troubleshooting
 - **Frontend shows a directory listing**: Ensure you opened the second terminal and ran `cd frontend` before executing `python -m http.server 3000`. 
 - **Dependencies taking forever to install**: Image processing ML models like `rembg` use heavy dependencies (PyTorch etc) which can take some time to download depending on your internet layout.
+
+## 👨‍💻 Author
+Yash Gaikwad
